@@ -1,0 +1,20 @@
+## Nix Home Manager
+
+### I am using nix home manager for everything that:
+
+- was installed using `paru` before such as `brave`.
+- was installed using `cargo` before such as `dprint` or `trash`.
+- was ihstalled with `git clone` and `cargo install` such as `helix`
+
+> therefore i do NOT need to use `paru` or `cargo`.
+
+## Helix runtime folder
+
+### If you install helix with nix 
+- Runtime folder needs to symlinked from `/nix/store/xyz-helix/lib` to `/nix/store/xyz-helix/bin`.
+
+### If you install helix via brew or pacman
+- Uncomment the Helix env at `shell/.exports` file.
+
+
+## 
