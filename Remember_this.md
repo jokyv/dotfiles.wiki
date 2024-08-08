@@ -17,4 +17,8 @@
 - Uncomment the Helix env at `shell/.exports` file.
 
 
-## 
+## How do i clone my dotfile wiki?
+
+- Run `git clone git@github.com:jokyv/dotfiles.wiki.git`
+
+> **_NOTE:_** You must have at least one page to be able to clone the wiki repo.
