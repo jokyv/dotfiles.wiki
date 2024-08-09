@@ -26,6 +26,7 @@
 
 ## Apps to consider using
 
+- [x] [Nix Home Manager](https://github.com/nix-community/home-manager) - Manage user env using Nix
 - [ ] [darkman](https://gitlab.com/WhyNotHugo/darkman) - Dark/light mode transitions
 - [ ] [wlsunset](https://github.com/kennylevinsen/wlsunset) - Day/night gamma adjustments
 - [ ] [wlogout](https://github.com/ArtsyMacaw/wlogout) - a logout menu
