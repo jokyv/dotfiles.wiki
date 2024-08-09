@@ -1,5 +1,3 @@
-# Roadmap
-
 - [x] version 1.0
   - Made my dotfiles public
   - Usinhg window manager `bspwm` with `sxhkd`
