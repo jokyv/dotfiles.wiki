@@ -22,9 +22,9 @@ station wlan0 connect <wifi name>
 # enter password to connect
 exit
 ```
-- Enable parallel downloads by uncommenting the ParallelDownloads variable at:
+- Enable parallel downloads by uncommenting the `ParallelDownloads` as well as `Color` and `VerbosePkgLists` at:
 ```console
-nano /etc/pacman.conf
+sudo nvim /etc/pacman.conf
 ```
 
 ### Installation - Option 1
@@ -37,7 +37,7 @@ archinstall
 
 ![Arch installation](images/archinstallation.png)
 
-- add needed packages: `git neovim firefox`
+- add needed packages: `git neovim`
 - Go for bare minimum desktop.
 - Rest of packages will be installed with my bootstrap script.
 - At the end just `reboot`.
