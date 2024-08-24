@@ -1,11 +1,10 @@
 ## Niri WM on Nvidia
 
-> Niri wm does not work on Nvidia out of the box. Follow the below steps to fix that
+> **_NOTE_**: Niri wm does not work on Nvidia out of the box. Follow the below steps to fix that:
 
-- Add to grub the following
-  `sudo nvim /etc/default/grub`
-  `GRUB_CMDLINE_LINUX_DEFAULT="quiet udev.log_priority=3 nvidia-drm.modeset=1"`\
-  `sudo update_grub`
+- Add to grub the following `sudo nvim /etc/default/grub`
+- `GRUB_CMDLINE_LINUX_DEFAULT="quiet udev.log_priority=3 nvidia-drm.modeset=1"`\
+- Run command `sudo update_grub`
 
 ## Helix runtime folder
 
