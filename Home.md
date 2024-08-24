@@ -2,6 +2,6 @@ Welcome to my dotfiles wiki!
 
 [Installation Guide](/jokyv/dotfiles/wiki/Installation)
 
-[Rememner this!](/Remember_this.md)
+[Rememner this!](/jokyv/dotfiles/wiki/Remember_this)
 
-[Roadmap](/Roadmap.md)
+[Roadmap](/jokyv/dotfiles/wiki/Roadmap)
