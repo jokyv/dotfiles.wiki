@@ -36,4 +36,5 @@
 - was installed using `cargo` before such as `dprint` or `trash`.
 - was ihstalled with `git clone` and `cargo install` such as `helix`
 
-> therefore i do NOT need to use `paru` or `cargo`.
+> [!NOTE]
+> Therefore i do NOT need to use `paru` or `cargo`.
