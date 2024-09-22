@@ -1,6 +1,7 @@
 ## Niri WM on Nvidia
 
-> **_NOTE:_** Niri wm does not work on Nvidia out of the box. Follow the below steps to fix that:
+> [!IMPORTANT]
+> Niri wm does not work on Nvidia out of the box. Follow the below steps to fix that:
 
 - Add to grub the following `sudo nvim /etc/default/grub`
 - `GRUB_CMDLINE_LINUX_DEFAULT="quiet udev.log_priority=3 nvidia-drm.modeset=1"`\
