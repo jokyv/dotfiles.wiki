@@ -1,28 +1,19 @@
-
 # Manual Arch configuration
 
-## Check the time is correct
+For reference [Arch wiki - Installation guide](https://wiki.archlinux.org/title/Installation_guide)
+
+## Check if time is correct
+
 ```bash
 timedatectl set-ntp true
 timedatectl status
 date
 ```
 
-## Partition the disk using cgdisk.
-```bash
-lsblk
-cgdisk /dev/nvme0n1
-# delete any partitions you do not need
-# select 'free space' and...
-NEW - ENTER - 300MB - ef00 - efilinux - ENTER
-NEW - ENTER - ENTER - 8300 - root - ENTER
-WRITE - ENTER - yes
-QUIT - ENTER
-lsblk
-```
+## Partition the disk using gdisk - Option 1
 
-## Partition the disk using gdisk 
 - preferred method
+
 ```bash
 lsblk
 gdisk /dev/nvme0n1
@@ -35,7 +26,52 @@ y # to confirm with the changes
 lsblk
 ```
 
-#### Format the partitions
+## Partition the disk using cgdisk - Option 2
+
+```bash
+lsblk
+cgdisk /dev/nvme0n1
+# delete any partitions you do not need
+# select 'free space' and...
+NEW - ENTER - 300MB - ef00 - efilinux - ENTER
+NEW - ENTER - ENTER - 8300 - root - ENTER
+WRITE - ENTER - yes
+QUIT - ENTER
+lsblk
+```
+
+## Partition the disk using fdisk - Option 3
+
+> [!WARNING]
+> This option follows one big encrypted partition
+
+```bash
+lsblk
+fdisk /dev/nvme0n1
+# delete any partitions you do not need
+g # to create a new empty GPT partition table
+n - 1 - 2048 - +1G - t - 1 # 1 for EFI boot partition
+n - 2 - default - default - t - 44 # 44 for Linux LVM
+d # to check the partition table
+w # to write the partition table
+lsblk
+cryptsetup luksFormat /dev/nvme0n1p2 # start the encryption setup
+YES # to overwrite data on the disk
+# ENTER your passphrase
+cryptsetup open /dev/nvme0n1p2 cryptlvm
+# ENTER your passphrase
+pvcreate /dev/mapper/cryptlvm
+lsblk
+vgcreate <username> /dev/mapper/cryptlvm
+# note: can resize later
+lvcreate -L 16G <username> -n swap # create swap
+lvcreate -L 32G <username> -n root # create root
+lvcreate -L 200G <username> -n home # create home
+lvdisplay
+```
+
+#### Format the partitions - Options 1 and 2
+
 ```bash
 mkfs.vfat /dev/nvme0n1p1 - ENTER
 # OR
@@ -49,7 +85,18 @@ mkfs.ext4 /dev/nvme0n1p4 - ENTER
 lsblk
 ```
 
-#### Mount the partitions
+#### Format the partitions - Option 3
+
+```bash
+mkfs.ext4 /dev/<username>/root - ENTER
+mkfs.ext4 /dev/<username>/home - ENTER
+mkswap /dev/<username>/swap - ENTER
+lsblk
+mkfs.fat -F32 /dev/nvme0n1p1 - ENTER
+```
+
+#### Mount the partitions - Options 1 and 2
+
 ```bash
 mount /dev/nvme0n1p3 /mnt # installation directory
 mkdir -p /mnt/boot/efi
@@ -59,34 +106,49 @@ mount /dev/nvme0n1p4 /mnt/home
 lsblk
 ```
 
-#### Install the absolute basic packages
+#### Mount the partitions - Option 3
+
 ```bash
-pacstrap /mnt base linux linux-firmware git neovim amd-ucode
+mount --mkdir /dev/nvme0n1p1 /mnt/boot
+mount /dev/<username>/root /mnt
+mount --mkdir /dev/<username>/home /mnt/home
+swapon /dev/<username>/swap
+lsblk
 ```
 
-#### Generate the FSTAB file with 
+#### Install the absolute basic packages
+
+```bash
+pacstrap -K /mnt base linux linux-firmware git neovim amd-ucode
+```
+
+#### Generate the FSTAB file with
+
 ```bash
 genfstab -U /mnt >> /mnt/etc/fstab
 cat /mnt/etc/fstab
 ```
 
 #### Then chroot into /mnt
+
 ```bash
 arch-chroot /mnt /bin/bash
 ```
 
-### *WARNING*, i need to generate the public key!
+> [!IMPORTANT]
+> i need to generate the public key first!
+
 #### Download help installation repo into your HOME directory:
+
 ```bash
 cd ~
-git clone git@github.com:jokyv/arch_installation.git
-cd arch_installation
-ls -l # check if you need to chmod the scripts
-chmod +x arch_helper.sh
-./arch_helper.sh
+git clone git@github.com:jokyv/dotfiles.git
+cd dotfiles/.install
+./system_bootstrap.sh
 ```
 
 #### Final steps
+
 ```bash
 exit
 umount -a
@@ -95,4 +157,5 @@ reboot
 ```
 
 #### If no internet after rebooting
+
 - follow this [link](https://wiki.archlinux.org/index.php/NetworkManager)

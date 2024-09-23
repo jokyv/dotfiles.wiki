@@ -11,16 +11,16 @@ dd bs=4M if=path/to/archlinux-version-x86_64.iso of=/dev/sdx conv=fsync oflag=di
 
 - For more detailed instructions on [link](https://wiki.archlinux.org/title/USB_flash_installation_medium).
 - Boot computer with the USB drive plugged in.
-- Press F2 to go to bios and choose to boot from the USB.
+- Press F2 or F7 to go to bios and choose to boot from the USB.
 - Check if you have internet
 
 ```console
 ping -c 3 archlinux.org
 ```
 
-- if no internet follow instructions on this [link](https://wiki.archlinux.org/index.php/Iwd#iwctl).
+- if no internet follow instructions on this [link](https://wiki.archlinux.org/index.php/Iwd#iwctl) or follow the commands below.
 
-```bash
+```console
 iwctl
 device list
 station wlan0 connect <wifi name>
@@ -28,7 +28,8 @@ station wlan0 connect <wifi name>
 exit
 ```
 
-- Enable parallel downloads by uncommenting the `ParallelDownloads` as well as `Color` and `VerbosePkgLists` at:
+- Enable parallel downloads by uncommenting the `ParallelDownloads`
+- Also uncomment `Color` and `VerbosePkgLists` at:
 
 ```console
 sudo nvim /etc/pacman.conf
@@ -44,8 +45,10 @@ archinstall
 
 ![Arch installation](images/archinstallation.png)
 
-- add needed packages: `git neovim`
-- Go for bare minimum desktop.
+Some notes to consider:
+
+- Add needed packages: `git neovim`
+- Go for bare minimum desktop enviroment.
 - Rest of packages will be installed with my bootstrap script.
 - At the end just `reboot`.
 
@@ -53,9 +56,9 @@ archinstall
 
 [Manual Arch Configuration](https://github.com/jokyv/arch_installation/wiki/Manual_Installation)
 
-## Install wm applications and my configs
+## Install WM, suggested applications and my configs
 
 ```
 cd dot/.install
-system_bootstrap.sh
+./system_bootstrap.sh
 ```
