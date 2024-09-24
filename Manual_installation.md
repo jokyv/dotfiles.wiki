@@ -2,8 +2,8 @@
 
 > [!NOTE]
 > For reference:
-> [Arch wiki - Installation guide](https://wiki.archlinux.org/title/Installation_guide)
-> [Arch wiki - dm-crypt](https://wiki.archlinux.org/title/Dm-crypt)
+> - [Arch wiki - Installation guide](https://wiki.archlinux.org/title/Installation_guide)
+> - [Arch wiki - dm-crypt](https://wiki.archlinux.org/title/Dm-crypt)
 
 ## Check if time is correct
 
