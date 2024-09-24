@@ -1,6 +1,9 @@
 # Manual Arch configuration
 
-For reference [Arch wiki - Installation guide](https://wiki.archlinux.org/title/Installation_guide)
+> [!NOTE]
+> For reference:
+> [Arch wiki - Installation guide](https://wiki.archlinux.org/title/Installation_guide)
+> [Arch wiki - dm-crypt](https://wiki.archlinux.org/title/Dm-crypt)
 
 ## Check if time is correct
 
@@ -52,7 +55,7 @@ fdisk /dev/nvme0n1
 g # to create a new empty GPT partition table
 n - 1 - 2048 - +1G - t - 1 # 1 for EFI boot partition
 n - 2 - default - default - t - 44 # 44 for Linux LVM
-d # to check the partition table
+p # to check the partition table
 w # to write the partition table
 lsblk
 cryptsetup luksFormat /dev/nvme0n1p2 # start the encryption setup
