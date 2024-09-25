@@ -75,8 +75,8 @@ lvdisplay
 
 > [!IMPORTANT]
 > Command to remember:
-> `lvresize /dev/<username>/home -L 1000G` command will resize the volume
-> `lvremove /dev/<username>/<name>` command will remove the volume
+> - `lvresize /dev/<username>/home -L 1000G` command will resize the volume
+> - `lvremove /dev/<username>/<name>` command will remove the volume
 
 #### Format the partitions - Options 1 and 2
 
