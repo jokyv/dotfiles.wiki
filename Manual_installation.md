@@ -121,33 +121,46 @@ lsblk
 mount --mkdir /dev/nvme0n1p1 /mnt/boot
 mount /dev/<username>/root /mnt
 mount --mkdir /dev/<username>/home /mnt/home
-swapon /dev/<username>/swap
+swapon /dev/<username>/swap # activate the swap partition
 lsblk
 ```
 
-#### Install the absolute basic packages
+## Install the absolute basic packages
 
 ```bash
 pacstrap -K /mnt base linux linux-firmware git neovim amd-ucode
 ```
 
-#### Generate the FSTAB file with
+## Generate the FSTAB file with
 
 ```bash
 genfstab -U /mnt >> /mnt/etc/fstab
 cat /mnt/etc/fstab
 ```
 
-#### Then chroot into /mnt
+## Then chroot into /mnt
 
 ```bash
 arch-chroot /mnt /bin/bash
 ```
 
-> [!IMPORTANT]
-> i need to generate the public key first!
+## Fix the time
 
-#### Download help installation repo into your HOME directory:
+```bash
+ln -sf /usr/share/zoneinfo/Region/City /etc/locattime
+hwclock --systohc
+```
+
+## Localization
+
+```bash
+locale-gen
+```
+
+> [!IMPORTANT]
+> i need to generate the public ssh key first for github
+
+## Download help installation repo into your HOME directory:
 
 ```bash
 cd ~
@@ -156,7 +169,7 @@ cd dotfiles/.install
 ./system_bootstrap.sh
 ```
 
-#### Final steps
+## Final steps
 
 ```bash
 exit
@@ -165,6 +178,6 @@ umount -R /mnt
 reboot
 ```
 
-#### If no internet after rebooting
+## If no internet after rebooting
 
 - follow this [link](https://wiki.archlinux.org/index.php/NetworkManager)
